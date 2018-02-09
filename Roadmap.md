@@ -10,7 +10,7 @@ Requirements are defined [[here|Requirements]].
 
 Specification is [[here|Specification]].
 
-We start with a first version of the DSL only describing PDU layout. For the syntax of the DSL we follow Ada as close as feasible.
+We start with a first version of the DSL only describing PDU layout. For the syntax of the DSL we follow [Ada](http://www.ada-auth.org/standards/12rm/html/RM-TTL.html) as close as feasible. As main data type for PDUs a modification of [variant records](http://www.ada-auth.org/standards/12rm/html/RM-3-8-1.html) may be used. To capture dependencies between packet fields, we may use something like [type invariants](http://www.ada-auth.org/standards/12rm/html/RM-7-3-2.html).
 
 ## Create DSL parser
 
