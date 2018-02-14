@@ -14,4 +14,12 @@ We start with a first version of the DSL only describing PDU layout. For the syn
 
 ## Create DSL parser
 
+Develop test cases and a parse for the RecordFlux DSL. We start with a Python prototype using `pyparsing`.
+
+## Create dissector code manually
+
+Create Ada/SPARK code manually that dissects Ethernet and SL3P frames manually. The code should validate a sequence and provide preconditions, post conditions and accessor functions/procedures for field elements.
+
 ## Generate packet dissector SPARK code
+
+Extend the DSL parser with a SPARK code generator that generates dissector code automatically.
