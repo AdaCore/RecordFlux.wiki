@@ -12,6 +12,14 @@ From the same protocol specification, we want to code that parses and validates 
 
 # Related Work
 
+## Calculi
+
+- [Dependent Types](https://en.wikipedia.org/wiki/Dependent_types)
+
+- [Effect Systems](https://en.wikipedia.org/wiki/Effect_system)
+
+- [Session Types](http://groups.inf.ed.ac.uk/abcd/) _are a type discipline for communication-centric programming, where programs can be checked to see if they conform to protocols._
+
 ## Protocol dissection and generation
 
 - Wireshark defines a generic way to analyze protocols using _dissector_ plugins in [C](https://www.wireshark.org/docs/wsdg_html_chunked/ChapterDissection.html) and [Lua](https://wiki.wireshark.org/Lua/Dissectors).
@@ -52,8 +60,6 @@ From the same protocol specification, we want to code that parses and validates 
     - allows easier visualization of protocol operations
 - CSP (Communicating Sequential Processes)
     - programming language model combined with FSMs
-- Session Types
-    - _Session types are a type discipline for communication-centric programming, where programs can be checked to see if they conform to protocols._ Infos [here](http://groups.inf.ed.ac.uk/abcd/).
 - Event-B
     - Event-B is a formal method for system-level modelling and analysis. Key features of Event-B are the use of set theory as a modelling notation, the use of refinement to represent systems at different abstraction levels and the use of mathematical proof to verify consistency between refinement levels. (Source: [Event-B Website](http://www.event-b.org/)).
 
