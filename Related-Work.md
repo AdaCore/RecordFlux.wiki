@@ -57,6 +57,9 @@ From the same protocol specification, we want to code that parses and validates 
 - Event-B
     - Event-B is a formal method for system-level modelling and analysis. Key features of Event-B are the use of set theory as a modelling notation, the use of refinement to represent systems at different abstraction levels and the use of mathematical proof to verify consistency between refinement levels. (Source: [Event-B Website](http://www.event-b.org/)).
 
+- P
+    - [P is a language](https://github.com/p-org/p) for asynchronous event-driven programming. P allows the programmer to specify the system as a collection of interacting state machines, which communicate with each other using events. P unifies modeling and programming into one activity for the programmer. P has been used to implement and validate the USB device driver stack that ships with Microsoft Windows 8 and Windows Phone.
+
 ## Protocol Parsing
 
 - Spicy ([Paper](https://dl.acm.org/citation.cfm?id=2991100), [Code](http://www.icir.org/hilti/))
