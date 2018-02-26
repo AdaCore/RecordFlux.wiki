@@ -30,6 +30,11 @@ From the same protocol specification, we want to code that parses and validates 
     - programming of entire logic of protocol, but no special purpose abstractions for protocol analysis
 - LOTOS
     - based on temporal logic model
+- TLA+
+    - Temporal Logic of Actions 
+    - Formal specification language for concurrent systems
+    - Safety, liveness and desired invariants can be shown using model checking and proofs in a temporal logic
+    - No connection to actual code
 - Estelle
 - StateChart
 - Promela++ 
