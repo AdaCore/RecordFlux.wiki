@@ -54,6 +54,8 @@ From the same protocol specification, we want to code that parses and validates 
     - programming language model combined with FSMs
 - Session Types
     - _Session types are a type discipline for communication-centric programming, where programs can be checked to see if they conform to protocols._ Infos [here](http://groups.inf.ed.ac.uk/abcd/).
+- Event-B
+    - Event-B is a formal method for system-level modelling and analysis. Key features of Event-B are the use of set theory as a modelling notation, the use of refinement to represent systems at different abstraction levels and the use of mathematical proof to verify consistency between refinement levels. (Source: [Event-B Website](http://www.event-b.org/)).
 
 ## Protocol Parsing
 
