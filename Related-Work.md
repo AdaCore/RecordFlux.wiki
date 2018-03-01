@@ -98,6 +98,8 @@ From the same protocol specification, we want to code that parses and validates 
     - open source security oriented language which allows to describe protocols and apply security policies on (live) captured traffic
 - [Open Protocol Notation](https://blogs.technet.microsoft.com/messageanalyzer/2013/11/20/message-analyzer-protocol-parsers/)
 
+- [Idris](https://www.idris-lang.org/) is a pure functional programming language with dependent types.
+
 ## Standardized Languages for Protocol Specification
 
 - ASN.1
