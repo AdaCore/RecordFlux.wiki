@@ -20,6 +20,8 @@ From the same protocol specification, we want to code that parses and validates 
 
 - [Session Types](http://groups.inf.ed.ac.uk/abcd/) _are a type discipline for communication-centric programming, where programs can be checked to see if they conform to protocols._
 
+- [Psi Calculi](https://www.it.uu.se/katalog/jesperb/psi.pdf) are an extension of the Pi calculus with a [formalization in Isabelle](https://www.it.uu.se/katalog/jesperb/psiFormal.pdf).
+
 ## Protocol dissection and generation
 
 - Wireshark defines a generic way to analyze protocols using _dissector_ plugins in [C](https://www.wireshark.org/docs/wsdg_html_chunked/ChapterDissection.html) and [Lua](https://wiki.wireshark.org/Lua/Dissectors).
