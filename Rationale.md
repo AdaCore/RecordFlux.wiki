@@ -36,7 +36,6 @@ Another problem is the lack of semantics in the above type definition. What the 
 The above example can be expressed as follows in the RecordFlux DSL which reuses the concept of [variant records](http://www.ada-auth.org/standards/12rm/html/RM-3-8.html) (and in fact many other concepts) of the Ada language:
 
 ```Ada
-
 package Example is                                                                                                                                                                             
 
    type Unsigned_Int16 is mod 2**16;
@@ -62,3 +61,77 @@ end Example;
 ```
 
 The layout of the message is determined by the value of its _Kind_ component. This correlates the type field with the record layout and allows for automatic detection of invalid types and malformed messages.
+
+The above concept is insufficient in cases where the message layout is not determined by some dedicated type field. The example above could be changed, such that the message type is derived from the first 8 bits of the message, e.g. if those first bits are 0 the remaining message has an _Error_ field and a _Key_/_Value_ pair otherwise. If these 8 bits are part of the _Error_ field as well as the _Key_ field, we do not have a field to determine the message type from.
+
+To model those cases we introduced _abstract_ record components as seen in the example below. Those components are *not* part of the record and are only usable as discriminants for variant record components. That means, especially, that they take up no space in the record, i.e. that the component _Error_ as well as _Key_ start at position 0 of the record.
+
+```Ada
+package Example is                                                                                                                                                                             
+
+   type Unsigned_Int8  is mod 2** 8;
+   type Unsigned_Int16 is mod 2**16;
+   type Unsigned_Int32 is mod 2**32;
+
+   type Example is
+      record
+         
+         Kind : Unsigned_Int8 is abstract;
+         case Kind is
+            when 0 =>
+               Error : Unsigned_Int32;
+            when 1..255 =>
+               Key   : Unsigned_Int16;
+               Value : Unsigned_Int16;
+         end case;
+      end record;
+
+end Example;
+```
+
+The _abstract_ record component construct has the benefit that discriminants can be represented rather naturally (i.e. similar to existing prose specifications). On the other hand, it breaks the existing semantics of records that all record components except discriminants take up space in the record. This may confuse the user of the language.
+
+We considered other options for representing non-exclusive discriminants:
+
+## Special section
+
+In a special section of the variant case statement, the discriminant could be specified. This would make the special properties of that field clear to the reader of the specification.
+
+```Ada
+...
+   type Example is
+      record
+
+         discriminant
+            Kind : Unsigned_Int8;
+         case Kind is
+            when 0 =>
+               Error : Unsigned_Int32;
+            when 1..255 =>
+               Key   : Unsigned_Int16;
+               Value : Unsigned_Int16;
+         end case;
+      end record;
+...
+end Example;
+```
+
+## Standard Ada discriminants
+
+This option requires a representation clause for the _Kind_ discriminant. It also will require dedicated type definitions for nested variant records. While this would be no different from Ada, it seems beneficial to support that in a specification language.
+
+```Ada
+...
+   type Example (Kind : Unsigned_Int8) is
+      record
+         case Kind is
+            when 0 =>
+               Error : Unsigned_Int32;
+            when 1..255 =>
+               Key   : Unsigned_Int16;
+               Value : Unsigned_Int16;
+         end case;
+      end record;
+...
+end Example;
+```
