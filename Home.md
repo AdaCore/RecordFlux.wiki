@@ -2,6 +2,8 @@
 
 [[Requirements]]
 
+[[Rationale]]
+
 [[Specification]]
 
 [[Related Work]]
