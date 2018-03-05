@@ -118,7 +118,9 @@ end Example;
 
 ## Standard Ada discriminants
 
-This option requires a representation clause for the _Kind_ discriminant. It also will require dedicated type definitions for nested variant records. While this would be no different from Ada, it seems beneficial to support that in a specification language.
+This option is syntactically identical to Ada's variant records. However, it requires a representation clause for the _Kind_ discriminant that overlaps _Kind_ with _Error_/_Key_ (which would be an error in Ada).
+
+It would also require dedicated type definitions for nested variant records. While this is no different in Ada, it seems beneficial for a specification language to support nested case statements with multiple discriminants in a single type definition.
 
 ```Ada
 ...
