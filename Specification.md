@@ -53,9 +53,10 @@ type PDU is
       EtherType : U16;
       Payload : Payload_Type;
    end record
-      with Type_Invariant => Payload'Length >= 46
-       and Payload'Length <= 1500
-       and (EtherType <= 1500 or EtherType >= 1536);
+      with Type_Invariant =>
+         Payload'Length >= 46 and
+         Payload'Length <= 1500 and
+         (EtherType <= 1500 or EtherType >= 1536);
 ```
 
 ## Type Refinement
