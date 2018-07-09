@@ -33,9 +33,9 @@ _Example_
 type PDU is
    record
       Destination : U48;
-      Source : U48;
-      EtherType : U16;
-      Payload : Payload_Type;
+      Source      : U48;
+      EtherType   : U16;
+      Payload     : Payload_Type;
    end record;
 ```
 
@@ -49,9 +49,9 @@ _Example_
 type PDU is
    record
       Destination : U48;
-      Source : U48;
-      EtherType : U16;
-      Payload : Payload_Type;
+      Source      : U48;
+      EtherType   : U16;
+      Payload     : Payload_Type;
    end record
       with Type_Invariant =>
          Payload'Length >= 46 and
