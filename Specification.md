@@ -41,7 +41,7 @@ type PDU is
 
 ## Type Invariant
 
-A type invariant allows to apply additional restrictions to a type. For record types it also possible to define dependencies between components of a record.
+A type invariant allows to apply additional restrictions to a type. For record types it also allows for defining dependencies between components of a record.
 
 _Example_
 
@@ -53,7 +53,9 @@ type PDU is
       EtherType : U16;
       Payload : Payload_Type;
    end record
-      with Type_Invariant => Payload'Length >= 46 and Payload'Length <= 1500 and (EtherType <= 1500 or EtherType >= 1536);
+      with Type_Invariant => Payload'Length >= 46
+       and Payload'Length <= 1500
+       and (EtherType <= 1500 or EtherType >= 1536);
 ```
 
 ## Type Refinement
