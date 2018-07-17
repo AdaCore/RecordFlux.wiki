@@ -59,6 +59,17 @@ type PDU is
          (EtherType <= 1500 or EtherType >= 1536);
 ```
 
+## Type Derivation
+
+A type can be derived from an abstract record. This can be used to add an expression to the type invariant.
+
+_Example_
+
+```
+type Ethernet_Version_2 is new PDU_Base
+   with Type_Invariant => EtherType >= 1536;
+```
+
 ## Type Refinement
 
 A generic type (like `Payload_Type`) in a record can be refined by a concrete type.
