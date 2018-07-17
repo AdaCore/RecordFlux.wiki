@@ -83,7 +83,7 @@ __type__ name __is new__ refined_type_name __(__ generic_type_name __=>__ concre
 _Example_
 
 ```
-type Ethernet_Version_2 is new PDU_Base (Payload_Type => PDU_Version_2);
+type IP_In_Ethernet is new PDU_Base (Payload_Type => IP.PDU);
 ```
 
 ## Package
