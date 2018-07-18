@@ -6,13 +6,17 @@
 
 A integer type is used to represent numbers. It can be defined as a modular or range type.
 
-_Syntax_
+#### Syntax
 
 __type__ name __is__ (__mod__ 2**number | __mod__ number)
 
 __type__ name __is__ __range__ number __..__ number
 
-_Example_
+#### Static Semantics
+
+The set of values of a modular type consists of the values from 0 to one less than the modulus. The set of values of a range type consists of all numbers from the lower bound to the upper bound.
+
+#### Example
 
 ```
 type U48 is mod 2**48;
@@ -23,25 +27,33 @@ type Length is range 1 .. 2_000;
 
 A enumeration type represents a value out of a list of possible values.
 
-_Syntax_
+#### Syntax
 
-__type__ name __is__ __(__ comma_separated_names __)__
+__type__ name __is__ __(__ enumeration_literals __)__
 
-_Example_
+#### Static Semantics
+
+The set of values of an enumeration type consists of the list of declared enumeration literals. Each enumeration literal has a distinct value. If no explicit value is given, the first literal is zero and the value of each subsequent literal incremented by one.
+
+#### Example
 
 ```
-type Packet_Type is (Msg_Error, Msg_Data);
+type Packet_Type is (Msg_Error => 1, Msg_Data => 2);
 ```
 
 ## Record Type
 
-A record type is a collection components. It is used to specify the PDU format. A type invariant allows to apply additional restrictions or define dependencies between components.
+A record type is a collection components. A type invariant allows to apply additional restrictions or define dependencies between components.
 
-_Syntax_
+#### Syntax
 
 __type__ name __is__ [__abstract__] __record__ components __end record__ [__with Type_Invariant =>__ expression]
 
-_Example_
+#### Static Semantics
+
+A record specifies the PDU format of a protocol. Each component corresponds to one field in a message.
+
+#### Example
 
 ```
 type PDU is
@@ -61,11 +73,15 @@ type PDU is
 
 A new type can be derived from an abstract record. This can be used to add an expression to the type invariant.
 
-_Syntax_
+#### Syntax
 
 __type__ name __is new__ refined_type_name [__with Type_Invariant =>__ expression]
 
-_Example_
+#### Static Semantics
+
+Only abstract records can be the parent of a derived type. The given type invariant is linked to the parent´s type invariant by a logical conjunction.
+
+#### Example
 
 ```
 type Ethernet_Version_2 is new PDU_Base
@@ -76,11 +92,15 @@ type Ethernet_Version_2 is new PDU_Base
 
 A generic type in a record can be refined by a concrete type.
 
-_Syntax_
+#### Syntax
 
 __type__ name __is new__ refined_type_name __(__ generic_type_name __=>__ concrete_type_name __)__ [__with Type_Invariant =>__ expression]
 
-_Example_
+#### Static Semantics
+
+The relation between two protocols is defined by a type refinement. Usually it describes under which conditions a protocol can be expected inside of a payload field.
+
+#### Example
 
 ```
 type IP_In_Ethernet is new PDU_Base (Payload_Type => IP.PDU);
@@ -90,11 +110,15 @@ type IP_In_Ethernet is new PDU_Base (Payload_Type => IP.PDU);
 
 A package is a collection of types.
 
-_Syntax_
+#### Syntax
 
 __package__ name __is__ body __end__ name
 
-_Example_
+#### Static Semantics
+
+A package is used to structure the specification. Usually only one protocol is specified in one package.
+
+#### Example
 
 ```
 package Simple_Ethernet is
@@ -120,7 +144,7 @@ end Simple_Ethernet;
 
 A RecordFlux specification file can be recognized by the file extension `.rflx`. Each specification file has to contain a package with a name which corresponds to the file name.
 
-_Example_
+#### Example
 
 ```
 simple_ethernet.rflx
