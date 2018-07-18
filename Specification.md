@@ -31,14 +31,17 @@ A enumeration type represents a value out of a list of possible values.
 
 __type__ name __is__ __(__ enumeration_literals __)__
 
+__for__ name __use__ __(__ enumeration_literal_values __)__
+
 #### Static Semantics
 
-The set of values of an enumeration type consists of the list of declared enumeration literals. Each enumeration literal has a distinct value. If no explicit value is given, the first literal is zero and the value of each subsequent literal incremented by one.
+The set of values of an enumeration type consists of the list of declared enumeration literals. Each enumeration literal has a distinct value. If no explicit value is given, the first literal is zero, and the value of each subsequent literal is incremented by one.
 
 #### Example
 
 ```
-type Packet_Type is (Msg_Error => 1, Msg_Data => 2);
+type Packet_Type is (Msg_Error, Msg_Data);
+for Packet_Type use (Msg_Error => 1, Msg_Data => 2);
 ```
 
 ## Record Type
