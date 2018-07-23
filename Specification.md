@@ -59,17 +59,14 @@ A record specifies the PDU format of a protocol. Each component corresponds to o
 #### Example
 
 ```
-type PDU is
+type PDU is abstract
    record
       Destination : U48;
-      Source      : U48;
-      EtherType   : U16;
-      Payload     : Payload_Type;
+      Source : U48;
+      EtherType : U16;
+      Payload : Payload_Type;
    end record
-      with Type_Invariant =>
-         Payload'Length >= 46 and
-         Payload'Length <= 1500 and
-         (EtherType <= 1500 or EtherType >= 1536);
+      with Type_Invariant => Payload'Length >= 46 and Payload'Length <= 1500;
 ```
 
 ## Type Derivation
@@ -87,8 +84,8 @@ Only abstract records can be the parent of a derived type. The given type invari
 #### Example
 
 ```
-type Ethernet_Version_2 is new PDU_Base
-   with Type_Invariant => EtherType >= 1536;
+type IEEE_802_3 is new PDU
+   with Type_Invariant => EtherType <= 1500 and Payload'Length = EtherType;
 ```
 
 ## Type Refinement
@@ -106,7 +103,7 @@ The relation between two protocols is defined by a type refinement. Usually it d
 #### Example
 
 ```
-type IP_In_Ethernet is new PDU_Base (Payload_Type => IP.PDU);
+type IP_In_Ethernet is new Ethernet.PDU (Payload_Type => IP.PDU);
 ```
 
 ## Package
@@ -124,23 +121,27 @@ A package is used to structure the specification. Usually only one protocol is s
 #### Example
 
 ```
-package Simple_Ethernet is
+package Ethernet is
 
+   type U16 is mod 2**16;
    type U48 is mod 2**48;
 
-   type PDU is
+   type PDU is abstract
       record
          Destination : U48;
          Source : U48;
          EtherType : U16;
          Payload : Payload_Type;
       end record
-         with Type_Invariant =>
-            Payload'Length >= 46 and
-            Payload'Length <= 1500 and
-            (EtherType <= 1500 or EtherType >= 1536);
+         with Type_Invariant => Payload'Length >= 46 and Payload'Length <= 1500;
 
-end Simple_Ethernet;
+   type IEEE_802_3 is new PDU
+      with Type_Invariant => EtherType <= 1500 and Payload'Length = EtherType;
+
+   type Version_2 is new PDU
+      with Type_Invariant => EtherType >= 1536;
+
+end Ethernet;
 ```
 
 ## File
