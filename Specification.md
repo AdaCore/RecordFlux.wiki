@@ -144,6 +144,24 @@ package Ethernet is
 end Ethernet;
 ```
 
+## Context Clause
+
+The context clause is used to specify the relation to other packages and consists of a list of with clauses.
+
+#### Syntax
+
+__with__ package_name
+
+#### Static Semantics
+
+For each package referenced in the file, a corresponding with clause has to be added.
+
+#### Example
+
+```
+with IP;
+```
+
 ## File
 
 A RecordFlux specification file can be recognized by the file extension `.rflx`. Each specification file has to contain a package with a name which corresponds to the file name.
