@@ -8,9 +8,9 @@ A integer type is used to represent numbers. It can be defined as a modular or r
 
 #### Syntax
 
-__type__ name __is__ (__mod__ 2**number | __mod__ number)
+__type__ name __is__ __mod__ math_expr
 
-__type__ name __is__ __range__ number __..__ number
+__type__ name __is__ __range__ math_expr __..__ math_expr
 
 #### Static Semantics
 
@@ -44,57 +44,40 @@ type Packet_Type is (Msg_Error, Msg_Data);
 for Packet_Type use (Msg_Error => 1, Msg_Data => 2);
 ```
 
-## Record Type
+## Message Type
 
-A record type is a collection components. A type invariant allows to apply additional restrictions or define dependencies between components.
+A message type is a collection components. Additional then clauses allow to define conditions and dependencies between components.
 
 #### Syntax
 
-__type__ name __is__ [__abstract__] __record__ components __end record__ [__with Type_Invariant =>__ expression]
+__type__ name __is__ __message__ components __end message__
 
 #### Static Semantics
 
-A record specifies the PDU format of a protocol. Each component corresponds to one field in a message.
+A message type specifies the PDU format of a protocol. Each component corresponds to one field in a message.
 
 #### Example
 
 ```
-type PDU is abstract
-   record
+type Frame is
+   message
       Destination : U48;
       Source : U48;
-      EtherType : U16;
+      EtherType : U16
+         then Payload
+            with Length = EtherType * 8
+            if EtherType <= 1500;
       Payload : Payload_Type;
-   end record
-      with Type_Invariant => Payload'Length >= 46 and Payload'Length <= 1500;
-```
-
-## Type Derivation
-
-A new type can be derived from an abstract record. This can be used to add an expression to the type invariant.
-
-#### Syntax
-
-__type__ name __is new__ refined_type_name [__with Type_Invariant =>__ expression]
-
-#### Static Semantics
-
-Only abstract records can be the parent of a derived type. The given type invariant is linked to the parent´s type invariant by a logical conjunction.
-
-#### Example
-
-```
-type IEEE_802_3 is new PDU
-   with Type_Invariant => EtherType <= 1500 and Payload'Length = EtherType;
+   end message;
 ```
 
 ## Type Refinement
 
-A generic type in a record can be refined by a concrete type.
+A component in a message type can be refined by another message type.
 
 #### Syntax
 
-__type__ name __is new__ refined_type_name __(__ generic_type_name __=>__ concrete_type_name __)__ [__with Type_Invariant =>__ expression]
+__type__ name __is new__ refined_type_name __(__ refined_component_name __=>__ message_type_name __)__
 
 #### Static Semantics
 
@@ -126,20 +109,16 @@ package Ethernet is
    type U16 is mod 2**16;
    type U48 is mod 2**48;
 
-   type PDU is abstract
-      record
+   type Frame is
+      message
          Destination : U48;
          Source : U48;
-         EtherType : U16;
+         EtherType : U16
+            then Payload
+               with Length = EtherType * 8
+               if EtherType <= 1500;
          Payload : Payload_Type;
-      end record
-         with Type_Invariant => Payload'Length >= 46 and Payload'Length <= 1500;
-
-   type IEEE_802_3 is new PDU
-      with Type_Invariant => EtherType <= 1500 and Payload'Length = EtherType;
-
-   type Version_2 is new PDU
-      with Type_Invariant => EtherType >= 1536;
+      end message;
 
 end Ethernet;
 ```
@@ -169,5 +148,5 @@ A RecordFlux specification file can be recognized by the file extension `.rflx`.
 #### Example
 
 ```
-simple_ethernet.rflx
+ethernet.rflx
 ```
